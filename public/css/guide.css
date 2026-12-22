@@ -1,0 +1,59 @@
+/* «لخبطة» — how-to-play guide. Reuses play.css components, cyberpunk night-city look. */
+
+.guide-bar { height: auto; padding: 6px 8px; gap: 10px; }
+.back-btn { font-size: 1rem; padding: .3em .9em; text-decoration: none; }
+.guide-title {
+  margin: 0; color: var(--volt); font-size: 1.5rem; transform: skewX(-5deg);
+  text-shadow: 0 0 2px #fff8c7, 0 0 14px rgba(255, 225, 74, .6), 2px 3px 0 rgba(5, 6, 15, .9);
+}
+
+.screen.guide { gap: 10px; padding: 4px 10px 16px; }
+.g-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.g-card { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; background-color: rgba(8, 11, 31, .94); }
+.g-card h2 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; color: var(--text); }
+.g-card p { margin: 0; font-weight: 400; line-height: 1.6; font-size: .95rem; color: var(--text); }
+.g-card p b { font-weight: 800; }
+.g-small { font-size: .85rem !important; color: var(--dim) !important; }
+.g-n {
+  flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center;
+  background: var(--volt-grad); color: var(--ink); font-size: 1.05rem; font-weight: 800; line-height: 1;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.g-ex {
+  background: var(--ink); color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(39, 224, 255, .35), inset 3px 0 0 var(--cyan);
+  padding: 6px 10px; font-weight: 400; font-size: .9rem; line-height: 1.6;
+}
+.g-ex b { color: var(--volt); font-weight: 800; }
+.g-ex-l {
+  display: inline-block; margin-inline-end: 6px; padding: 0 9px;
+  background: var(--cyan); color: var(--ink); font-size: .75rem; font-weight: 800;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+.g-code { font-family: var(--font-display); letter-spacing: .14em; }
+.g-tag {
+  display: inline-block; padding: 0 10px; margin-inline-end: 4px; font-weight: 800;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+.g-tag.boost { background: var(--volt-grad); color: var(--ink); }
+.g-tag.short { background: var(--orange); color: var(--ink); }
+.g-steps, .g-titles { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 3px; font-weight: 400; font-size: .9rem; line-height: 1.5; color: var(--text); }
+.g-steps li::marker { color: var(--cyan); font-weight: 800; }
+.g-steps b, .g-titles b { color: var(--volt); font-weight: 800; }
+.g-titles { list-style: none; padding: 0; }
+.g-titles b { display: inline-block; min-width: 7.5em; }
+.guide-done { text-decoration: none; }
+/* the three cards (§12.9): same icons and colours as the in-game tiles */
+.g-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.g-cardrow { --c: var(--cyan); display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; line-height: 1.55; color: var(--text); }
+.g-cardrow.short { --c: #ff3b5c; }
+.g-cardrow.shield { --c: var(--cyan); }
+.g-cardrow.boost { --c: #3dff8b; }
+.g-cardrow b { color: var(--c); font-weight: 800; margin-inline-end: 4px; }
+.g-ico {
+  flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; color: var(--c);
+  background: rgba(8, 11, 31, .95); box-shadow: inset 0 0 0 2px var(--c), inset 0 0 14px color-mix(in srgb, var(--c) 40%, transparent);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+.g-card p.g-rule { font-weight: 600; color: var(--volt); }

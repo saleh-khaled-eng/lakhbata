@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="لعبة أسئلة سريعة للعيلة والصحاب على الموبايل.">
+  <title>لخبطة · لعبة أسئلة سريعة</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 1 4 13.5h6.2L8.8 23 20 9.6h-6.4z' fill='%23ffe14a' stroke='%2305060f' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&display=swap">
+  <link rel="preload" as="image" href="/img/city.webp">
+  <link rel="stylesheet" href="/css/home.css">
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body class="home">
+  <main class="phone">
+    <div class="top">
+      <span class="tag">لعبة سرعة الكتابة</span>
+    </div>
+
+    <header class="hero">
+      <h1 class="title">لخبطة</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sub">اكتب الإجابة <b>أسرع من الكل</b>… والكيبورد بيتلخبط!</p>
+    </header>
+
+    <section class="actions">
+      <button id="create" class="btn primary" type="button"><span>ابدأ لعبة جديدة</span><span class="ico" aria-hidden="true">⚡</span></button>
+
+      <button id="join-toggle" class="btn second" type="button" aria-expanded="false" aria-controls="join"><span>ادخل لعبة برقمها</span><span class="ico" aria-hidden="true">#</span></button>
+
+      <form id="join" class="join-code" novalidate hidden>
+        <label for="code" class="field-label">اكتب رقم اللعبة (4 حروف وأرقام)</label>
+        <div class="code-row">
+          <input id="code" name="code" class="code-input ltr" type="text" inputmode="text" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="ABCD" aria-describedby="code-msg">
+          <button class="btn primary go" type="submit">ادخل</button>
+        </div>
+        <p id="code-msg" class="code-msg" role="alert"></p>
+      </form>
+
+      <a id="guide" class="btn third" href="/guide.html?from=home"><span>إزاي تتلعب؟</span><span class="ico" aria-hidden="true">؟</span></a>
+    </section>
+
+    <p class="foot"><span id="rank" class="rank"></span><a id="display-link" href="/host.html">شاشة العرض للتلفزيون</a></p>
+  </main>
+  <noscript><p style="padding:2rem;text-align:center;color:#fff">اللعبة محتاجة JavaScript شغّال.</p></noscript>
+</body>
+</html>

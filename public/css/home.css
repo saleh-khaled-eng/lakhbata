@@ -1,0 +1,98 @@
+/* «لخبطة» — home page, cyberpunk night-city style (self-contained). */
+:root {
+  --ink: #05060f; --night: #0b0f2a; --cyan: #27e0ff; --volt: #ffe14a;
+  --text: #eaf6ff; --dim: #8fa3c7; --bad: #ff6b8a; --cut: 14px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--ink); }
+body { font-family: 'Changa', system-ui, sans-serif; color: var(--text); display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.ltr { direction: ltr; }
+
+.phone {
+  position: relative; overflow: hidden auto; isolation: isolate;
+  width: min(100vw, 480px); height: 100dvh; max-height: 960px;
+  background: var(--night) url('/img/city.webp') center / cover no-repeat;
+  display: flex; flex-direction: column;
+  padding: calc(18px + env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom));
+}
+.phone::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5,6,15,.82) 0%, rgba(5,6,15,.25) 30%, rgba(5,6,15,.1) 46%, rgba(5,6,15,.88) 70%, #05060f 100%);
+}
+.phone::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+}
+
+.top { display: flex; font-size: 12px; letter-spacing: .5px; }
+.tag { padding: 4px 12px; color: var(--ink); background: var(--cyan); font-weight: 800; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+
+.hero { margin-top: 22px; text-align: center; }
+.title {
+  font-weight: 800; font-size: clamp(76px, 27vw, 122px); line-height: 1.05; color: var(--volt);
+  transform: skewX(-5deg);
+  text-shadow: 0 0 2px #fff8c7, 0 0 18px rgba(255,225,74,.75), 0 0 46px rgba(255,170,0,.55), 4px 5px 0 rgba(5,6,15,.9);
+  animation: flick 5.5s infinite;
+}
+.rule { height: 4px; width: 62%; margin: 2px auto 12px; background: linear-gradient(90deg, transparent, var(--cyan) 18%, var(--cyan) 82%, transparent); transform: skewX(-30deg); box-shadow: 0 0 14px var(--cyan); }
+.sub { font-size: 17px; font-weight: 600; text-shadow: 0 2px 8px #000; }
+.sub b { color: var(--cyan); font-weight: 800; }
+
+.actions { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.btn {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 62px; padding: 0 22px; border: 0; cursor: pointer; text-decoration: none;
+  font: 800 21px 'Changa', sans-serif; color: var(--ink);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: transform .08s, filter .15s;
+}
+.btn:active { transform: translateY(2px) scale(.99); }
+.btn:disabled { filter: grayscale(.6) brightness(.7); cursor: wait; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn .ico { font-size: 22px; }
+.btn.primary { background: linear-gradient(100deg, #fff27a, var(--volt) 45%, #ffb300); }
+.btn.second, .btn.third { color: var(--text); background: rgba(8,12,34,.8); box-shadow: inset 0 0 0 2px var(--cyan); }
+.btn.second .ico { color: var(--cyan); }
+.btn.third { min-height: 50px; font-size: 17px; font-weight: 600; color: var(--dim); box-shadow: inset 0 0 0 2px rgba(143,163,199,.5); }
+/* the cut corners clip the inset outline, so redraw the two diagonals */
+.btn.second::before, .btn.second::after, .btn.third::before, .btn.third::after {
+  content: ''; position: absolute; width: calc(var(--cut) * 1.5); height: 2px; background: var(--cyan); pointer-events: none;
+}
+.btn.third::before, .btn.third::after { background: rgba(143,163,199,.5); }
+.btn.second::before, .btn.third::before { top: calc(var(--cut) / 2 - 1px); left: calc(var(--cut) * -.25); transform: rotate(-45deg); }
+.btn.second::after, .btn.third::after { bottom: calc(var(--cut) / 2 - 1px); right: calc(var(--cut) * -.25); transform: rotate(-45deg); }
+
+.join-code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px; background: rgba(8,12,34,.86); box-shadow: inset 0 0 0 2px rgba(39,224,255,.45); }
+.join-code[hidden] { display: none; }
+.field-label { font-size: 14px; font-weight: 600; color: var(--dim); }
+.code-row { display: flex; gap: 8px; }
+.code-input {
+  flex: 1; min-width: 0; height: 56px; padding: 0 0 0 .3em; border: 2px solid var(--cyan); border-radius: 0; outline: none;
+  font: 800 30px 'Changa', monospace; letter-spacing: .3em; text-align: center; text-transform: uppercase;
+  background: var(--ink); color: var(--volt);
+}
+.code-input::placeholder { color: rgba(255,225,74,.25); }
+.code-input:focus { box-shadow: 0 0 0 3px rgba(39,224,255,.35), 0 0 18px rgba(39,224,255,.5); }
+.go { flex: 0 0 auto; width: auto; min-height: 56px; justify-content: center; --cut: 10px; }
+.code-msg { min-height: 1.3em; font-weight: 600; font-size: 14px; color: var(--bad); }
+.code-msg[data-kind="info"] { color: var(--dim); }
+
+.foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); }
+.foot a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed rgba(39,224,255,.5); white-space: nowrap; }
+.rank b { color: var(--volt); }
+
+/* toast from util.js */
+.toast, #toast { font-family: 'Changa', sans-serif; }
+
+@keyframes flick { 0%, 91%, 94%, 97%, 100% { opacity: 1; } 92.5% { opacity: .55; } 95.5% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .title { animation: none; } }
+@media (max-height: 620px) { .hero { margin-top: 8px; } .title { font-size: 68px; } .btn { min-height: 52px; } .btn.third { min-height: 44px; } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; max-width: 90vw; padding: 10px 18px;
+  background: var(--ink); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 2px var(--cyan);
+  opacity: 0; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { box-shadow: inset 0 0 0 2px var(--bad); }
